@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rana Jbeily Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="main-canvas">
+            <!-- TOP NAVIGATION BAR (Matches Concept Design Structure) -->
+            <header class="top-header">
+                <a href="#homepage" class="brand-logo" data-nav="homepage">
+                    <span class="logo-mark">
+                        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+                            <path d="M5 23L11.5 5H17L10.5 23H5Z" fill="#2A2623"/>
+                            <path d="M14.5 23L19 10.5H23.5V23H14.5Z" fill="#2A2623"/>
+                        </svg>
+                    </span>
+                    <span class="brand-title">Rana Jbeily Blog</span>
+                </a>
+
+                <nav class="pill-nav" aria-label="Primary Navigation">
+                    <button class="nav-item active" data-nav="homepage">Homepage</button>
+                    <button class="nav-item" data-nav="about">About me</button>
+                    <button class="nav-item" data-nav="articles">Articles</button>
+                    <button class="nav-item" data-nav="faith">Faith &amp; Christianity</button>
+                    <button class="nav-item" data-nav="reflections">Personal Reflections</button>
+                    <button class="nav-item" data-nav="contact">Contact</button>
+                </nav>
+
+                <div class="header-actions">
+                    <button id="openAdminBtn" class="btn-dark-pill">Admin Panel</button>
+                </div>
+            </header>
+
+            <!-- ==================== SECTION 1: HOMEPAGE (BENTO GRID CONCEPT DESIGN) ==================== -->
+            <main id="view-homepage" class="view-section active">
+                <section class="bento-hero">
+                    <!-- Left Column: Two Stacked Featured Post Cards (001 & 002) -->
+                    <div class="bento-col-left" id="bentoLeftCards">
+                        <!-- Dynamically populated from database -->
+                    </div>
+
+                    <!-- Center Column: Profile Feature Card + Overlapping Cutout Typography -->
+                    <div class="bento-col-center">
+                        <div class="hero-portrait-card">
+                            <img src="images/rana-profile.jpg" alt="Rana Jbeily" class="hero-portrait-img" />
+                            <div class="hero-cutout-title">
+                                <h1>
+                                    <span class="line-top">Simple Words</span>
+                                    <span class="line-bottom">
+                                        <span class="inline-mini-pill">
+                                            <img src="images/rana-profile.jpg" alt="Rana" />
+                                        </span>
+                                        Honest Thoughts
+                                    </span>
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Intro Bio, CTA & Socials + Bottom Featured Card (003) -->
+                    <div class="bento-col-right">
+                        <div class="hero-intro-box">
+                            <p class="hero-welcome-text">
+                                Welcome to <em>Rana Jbeily Blog</em>: A warm, open space to express thoughts in simple words, explore faith and everyday life, and learn together—no expertise needed.
+                            </p>
+                            <div class="hero-cta-row">
+                                <button class="btn-dark-pill" data-nav="articles">Read Articles</button>
+                                <div class="social-circles">
+                                    <a href="mailto:chloebrown.dev@gmail.com" class="circle-icon" title="Email Rana" aria-label="Email">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="4" width="20" height="16" rx="3"/>
+                                            <path d="M22 7L12 13L2 7"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://wa.me/96179459186" target="_blank" rel="noopener" class="circle-icon" title="WhatsApp" aria-label="WhatsApp">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                                        </svg>
+                                    </a>
+                                    <button class="circle-icon" data-nav="about" title="About Rana" aria-label="About Me">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="8" r="4"/>
+                                            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="bentoRightCard">
+                            <!-- Dynamically populated 3rd featured post -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Writings Preview Strip -->
+                <section class="home-feed-section">
+                    <div class="section-header-bar">
+                        <h2>Latest Writings &amp; Reflections</h2>
+                        <button class="btn-outline-pill" data-nav="articles">View All Posts &rarr;</button>
+                    </div>
+                    <div class="articles-grid" id="homeRecentGrid"></div>
+                </section>
+            </main>
+
+            <!-- ==================== SECTION 2: ABOUT ME ==================== -->
+            <section id="view-about" class="view-section">
+                <div class="about-layout">
+                    <div class="about-photo-frame">
+                        <img src="images/rana-profile.jpg" alt="Rana Jbeily Portrait" />
+                        <div class="about-photo-caption">
+                            <span class="italic-brand">Rana Jbeily Blog</span>
+                            <span>Lebanon</span>
+                        </div>
+                    </div>
+                    <div class="about-story-card">
+                        <span class="eyebrow-pill">About Me</span>
+                        <h2>Hello, I'm Rana Jbeily</h2>
+                        <div class="about-quote-body">
+                            <p>
+                                I'm a beginner writer, and this blog is a place where I can express myself in my own simple words.
+                            </p>
+                            <p>
+                                I write about different subjects, share my thoughts and learn as I go.
+                            </p>
+                            <p>
+                                I don't want to use difficult language or make writing feel complicated. I want everyone to feel welcome here, whatever their age, background or level of knowledge.
+                            </p>
+                            <p>
+                                You don't need to be an expert to enjoy an idea or share a thought. This is simply my space to write, explore and be myself.
+                            </p>
+                        </div>
+                        <div class="about-highlights">
+                            <div class="highlight-pill">
+                                <strong>Simple Words</strong>
+                                <span>Clear, honest, everyday writing</span>
+                            </div>
+                            <div class="highlight-pill">
+                                <strong>Open to Everyone</strong>
+                                <span>All ages &amp; backgrounds welcome</span>
+                            </div>
+                            <div class="highlight-pill">
+                                <strong>Learning as I Go</strong>
+                                <span>Faith, reflections &amp; life stories</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SECTION 3: ARTICLES / FAITH / PERSONAL REFLECTIONS ==================== -->
+            <section id="view-articles" class="view-section">
+                <div class="category-header">
+                    <div>
+                        <span class="eyebrow-pill" id="categoryEyebrow">All Writings</span>
+                        <h2 id="categoryHeading">Articles &amp; Reflections</h2>
+                    </div>
+                    <div class="filter-tabs">
+                        <button class="filter-chip active" data-filter="All">All</button>
+                        <button class="filter-chip" data-filter="Articles">Articles</button>
+                        <button class="filter-chip" data-filter="Faith & Christianity">Faith &amp; Christianity</button>
+                        <button class="filter-chip" data-filter="Personal Reflections">Personal Reflections</button>
+                    </div>
+                </div>
+                <div class="articles-grid" id="categoryArticlesGrid"></div>
+            </section>
+
+            <!-- ==================== SECTION 4: CONTACT ==================== -->
+            <section id="view-contact" class="view-section">
+                <div class="contact-wrapper">
+                    <div class="contact-info-card">
+                        <span class="eyebrow-pill">Get in Touch</span>
+                        <h2>Let's Connect</h2>
+                        <p class="contact-lead">
+                            Have a thought to share, a question about a post, or just want to say hello? You are always welcome to reach out directly.
+                        </p>
+
+                        <div class="contact-details-list">
+                            <a href="mailto:chloebrown.dev@gmail.com" class="contact-item">
+                                <div class="contact-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                                        <path d="M22 7L12 13L2 7"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="contact-label">Email</span>
+                                    <strong class="contact-value">chloebrown.dev@gmail.com</strong>
+                                </div>
+                            </a>
+
+                            <a href="https://wa.me/96179459186" target="_blank" rel="noopener" class="contact-item">
+                                <div class="contact-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="contact-label">WhatsApp Number</span>
+                                    <strong class="contact-value">+961 79 459 186</strong>
+                                </div>
+                            </a>
+
+                            <div class="contact-item">
+                                <div class="contact-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="contact-label">Location</span>
+                                    <strong class="contact-value">Lebanon</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-note-card">
+                        <h3>Send a Quick WhatsApp or Email</h3>
+                        <p>Write a quick note below and open it directly in WhatsApp or your Email app.</p>
+                        <form id="quickContactForm" class="styled-form">
+                            <div class="form-group">
+                                <label for="senderName">Your Full Name</label>
+                                <input type="text" id="senderName" placeholder="Enter your full name" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="senderMessage">Your Message</label>
+                                <textarea id="senderMessage" rows="4" placeholder="Write your message here..." required></textarea>
+                            </div>
+                            <div class="contact-btn-row">
+                                <button type="submit" class="btn-dark-pill">Send via WhatsApp</button>
+                                <button type="button" id="sendEmailBtn" class="btn-outline-pill">Send via Email</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <span class="footer-brand">Rana Jbeily Blog</span>
+                <span class="footer-meta">Lebanon &bull; chloebrown.dev@gmail.com &bull; +961 79 459 186</span>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ==================== ARTICLE READER MODAL (WITH FULL-NAME ONLY LIKES & COMMENTS) ==================== -->
+    <div id="articleModal" class="modal-backdrop" aria-hidden="true">
+        <div class="modal-card reader-modal">
+            <button class="modal-close" id="closeArticleModal" aria-label="Close">&times;</button>
+            <div id="articleReaderContent"></div>
+        </div>
+    </div>
+
+    <!-- ==================== BACKEND ADMIN DASHBOARD MODAL ==================== -->
+    <div id="adminModal" class="modal-backdrop" aria-hidden="true">
+        <div class="modal-card admin-modal">
+            <button class="modal-close" id="closeAdminModal" aria-label="Close">&times;</button>
+
+            <!-- Admin Login View -->
+            <div id="adminLoginView" class="admin-login-box">
+                <span class="eyebrow-pill">Backend Access</span>
+                <h2><em>Rana Jbeily Blog</em> Admin</h2>
+                <p>Sign in to publish, update, or delete articles and manage likes &amp; comments.</p>
+                <form id="adminLoginForm" class="styled-form">
+                    <div class="form-group">
+                        <label for="adminUser">Username</label>
+                        <input type="text" id="adminUser" value="rana" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPass">Password</label>
+                        <input type="password" id="adminPass" placeholder="Enter admin password" required />
+                    </div>
+                    <p id="adminLoginError" class="error-text"></p>
+                    <button type="submit" class="btn-dark-pill full-width">Sign In to Admin Panel</button>
+                </form>
+            </div>
+
+            <!-- Admin Dashboard View -->
+            <div id="adminDashboardView" class="admin-dashboard hidden">
+                <div class="admin-topbar">
+                    <div>
+                        <span class="eyebrow-pill">CMS Dashboard</span>
+                        <h2>Manage <em>Rana Jbeily Blog</em></h2>
+                    </div>
+                    <button id="adminLogoutBtn" class="btn-outline-pill">Log Out</button>
+                </div>
+
+                <div class="admin-grid">
+                    <!-- Left: Create / Update Article Form -->
+                    <div class="admin-editor-card">
+                        <h3 id="editorFormTitle">Publish New Article</h3>
+                        <form id="articleForm" class="styled-form">
+                            <input type="hidden" id="editArticleId" />
+
+                            <div class="form-group">
+                                <label for="artTitle">Article Title *</label>
+                                <input type="text" id="artTitle" placeholder="e.g., Whispers of Wisdom" required />
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="artCategory">Type of Article *</label>
+                                    <select id="artCategory" required>
+                                        <option value="Articles">Articles</option>
+                                        <option value="Faith & Christianity">Faith &amp; Christianity</option>
+                                        <option value="Personal Reflections">Personal Reflections</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="artDate">Date Published *</label>
+                                    <input type="date" id="artDate" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="artImageFile">Upload Cover Image (or paste URL below)</label>
+                                <input type="file" id="artImageFile" accept="image/*" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="artImageUrl">Image URL</label>
+                                <input type="text" id="artImageUrl" placeholder="https://... or /uploads/..." />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="artExcerpt">Short Summary</label>
+                                <input type="text" id="artExcerpt" placeholder="A brief one-line summary for cards..." />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="artContent">Article Content *</label>
+                                <textarea id="artContent" rows="6" placeholder="Write your article in your own simple words..." required></textarea>
+                            </div>
+
+                            <div class="admin-form-actions">
+                                <button type="submit" class="btn-dark-pill" id="saveArticleBtn">Publish Article</button>
+                                <button type="button" class="btn-outline-pill hidden" id="cancelEditBtn">Cancel Edit</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: Manage Existing Articles, Likes & Comments -->
+                    <div class="admin-list-card">
+                        <h3>Published Articles, Likes &amp; Comments</h3>
+                        <div id="adminArticlesList" class="admin-articles-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
